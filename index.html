@@ -1,0 +1,263 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="theme-color" content="#128c7e">
+
+  <meta
+    name="description"
+    content="Family Chat - Stay connected with the people who matter most. Share messages and keep your family close."
+  >
+
+  <title>Family Chat | Welcome</title>
+
+  <link rel="stylesheet" href="style.css">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  >
+
+</head>
+
+
+<body>
+
+  <main class="container">
+
+    <section class="login-box">
+
+      <!-- BRAND -->
+
+      <div class="brand">
+
+        <div class="brand-icon" aria-hidden="true">
+          <svg
+            viewBox="0 0 24 24"
+            width="35"
+            height="35"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+          >
+            <path d="M21 11.5a8.4 8.4 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.4 8.4 0 0 1-3.8-.9L3 21l1.9-5.7a8.4 8.4 0 0 1-.9-3.8A8.5 8.5 0 0 1 8.7 3.9a8.4 8.4 0 0 1 3.8-.9h.5a8.5 8.5 0 0 1 8 8z"/>
+          </svg>
+        </div>
+
+        <h1>Family Chat</h1>
+
+        <p class="brand-subtitle">
+          Your family. Your conversations. Your home.
+        </p>
+
+      </div>
+
+
+      <!-- WELCOME MESSAGE -->
+
+      <div class="welcome-section">
+
+        <h2 id="formTitle">
+          Welcome back!
+        </h2>
+
+        <p class="welcome-description">
+          Sign in to stay connected with your loved ones.
+        </p>
+
+      </div>
+
+
+      <!-- LOGIN FORM -->
+
+      <form id="loginForm" novalidate>
+
+        <div class="form-group">
+
+          <label for="email">
+            Email address
+          </label>
+
+          <input
+            type="email"
+            id="email"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="password">
+            Password
+          </label>
+
+          <input
+            type="password"
+            id="password"
+            name="password"
+            placeholder="Enter your password"
+            autocomplete="current-password"
+            required
+          >
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="primary-button"
+        >
+          Login to Family Chat
+        </button>
+
+      </form>
+
+
+      <!-- SIGNUP FORM -->
+
+      <form
+        id="signupForm"
+        style="display: none;"
+        novalidate
+      >
+
+        <div class="form-group">
+
+          <label for="signupName">
+            Full name
+          </label>
+
+          <input
+            type="text"
+            id="signupName"
+            name="name"
+            placeholder="Enter your full name"
+            autocomplete="name"
+            maxlength="80"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="signupEmail">
+            Email address
+          </label>
+
+          <input
+            type="email"
+            id="signupEmail"
+            name="email"
+            placeholder="Enter your email"
+            autocomplete="email"
+            required
+          >
+
+        </div>
+
+
+        <div class="form-group">
+
+          <label for="signupPassword">
+            Create password
+          </label>
+
+          <input
+            type="password"
+            id="signupPassword"
+            name="password"
+            placeholder="Create a password"
+            autocomplete="new-password"
+            minlength="6"
+            required
+          >
+
+        </div>
+
+
+        <button
+          type="submit"
+          class="primary-button"
+        >
+          Create Family Account
+        </button>
+
+      </form>
+
+
+      <!-- STATUS MESSAGE -->
+
+      <p
+        id="message"
+        class="message"
+        role="status"
+        aria-live="polite"
+      ></p>
+
+
+      <!-- SWITCH LOGIN / SIGNUP -->
+
+      <div class="signup-link">
+
+        <span id="switchText">
+          Don't have an account?
+        </span>
+
+        <a
+          href="#"
+          id="showSignup"
+        >
+          Sign up
+        </a>
+
+      </div>
+
+
+      <!-- FOOTER -->
+
+      <div class="auth-footer">
+
+        <p>
+          Made for family, built for connection.
+        </p>
+
+        <p class="privacy-text">
+          A private space for the people you love.
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+  <!-- FIREBASE AUTHENTICATION -->
+
+  <script
+    type="module"
+    src="auth.js"
+  ></script>
+
+</body>
+
+</html>
