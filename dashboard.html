@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>Family Chat</title>
+
+  <link
+    rel="stylesheet"
+    href="dashboard.css"
+  >
+</head>
+
+<body>
+
+  <div class="app">
+
+    <!-- =========================
+         USERS SIDEBAR
+    ========================== -->
+
+    <aside
+      class="sidebar"
+      id="sidebar"
+    >
+
+      <div class="sidebar-header">
+
+        <h2>Family Chat</h2>
+
+        <button
+          id="logoutBtn"
+          type="button"
+        >
+          Logout
+        </button>
+
+      </div>
+
+
+      <!-- MY PROFILE -->
+
+      <div class="my-profile">
+
+        <div
+          class="avatar"
+          id="myAvatar"
+        >
+          ?
+        </div>
+
+        <div class="profile-info">
+
+          <strong id="myName">
+            Loading...
+          </strong>
+
+          <small id="myStatus">
+            Online
+          </small>
+
+        </div>
+
+      </div>
+
+
+      <!-- USERS -->
+
+      <div
+        class="users"
+        id="usersList"
+      >
+
+        <p class="loading">
+          Loading users...
+        </p>
+
+      </div>
+
+    </aside>
+
+
+    <!-- =========================
+         CHAT
+    ========================== -->
+
+    <main
+      class="chat"
+      id="chat"
+    >
+
+      <!-- CHAT HEADER -->
+
+      <header class="chat-header">
+
+        <button
+          id="backBtn"
+          class="back-btn"
+          type="button"
+          aria-label="Back to users"
+        >
+          ←
+        </button>
+
+
+        <div
+          class="avatar"
+          id="chatAvatar"
+        >
+          ?
+        </div>
+
+
+        <div class="chat-user-info">
+
+          <h3 id="chatName">
+            Select a chat
+          </h3>
+
+          <small id="chatStatus">
+            Choose someone to chat with
+          </small>
+
+        </div>
+
+      </header>
+
+
+      <!-- =========================
+           MESSAGES
+      ========================== -->
+
+      <section
+        class="messages"
+        id="messages"
+      >
+
+        <div class="empty-chat">
+
+          <h2>
+            Welcome to Family Chat
+          </h2>
+
+          <p>
+            Select a user to start chatting.
+          </p>
+
+        </div>
+
+      </section>
+
+
+      <!-- =========================
+           MESSAGE INPUT
+      ========================== -->
+
+      <form
+        class="message-form"
+        id="messageForm"
+      >
+
+        <input
+          type="text"
+          id="messageInput"
+          placeholder="Type a message..."
+          autocomplete="off"
+          disabled
+        >
+
+        <button
+          type="submit"
+          id="sendBtn"
+          disabled
+        >
+          Send
+        </button>
+
+      </form>
+
+    </main>
+
+  </div>
+
+
+  <!-- JAVASCRIPT -->
+
+  <script
+    type="module"
+    src="dashboard.js"
+  ></script>
+
+</body>
+
+</html>
