@@ -1,0 +1,352 @@
+
+/* ========================================
+   FAMILY CHAT - GLOBAL STYLES
+======================================== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #128c7e;
+  --primary-dark: #075e54;
+  --secondary: #25d366;
+  --background: #efeae2;
+  --white: #ffffff;
+  --text: #111b21;
+  --muted: #667781;
+  --border: #e5e7eb;
+  --danger: #e53935;
+  --success: #128c7e;
+}
+
+body {
+  font-family: "Segoe UI", Arial, sans-serif;
+  background: linear-gradient(
+    135deg,
+    #e8f5f2,
+    #efeae2,
+    #d9eee9
+  );
+
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 20px;
+  color: var(--text);
+}
+
+
+/* ========================================
+   LOGIN CONTAINER
+======================================== */
+
+.container {
+  width: 100%;
+  max-width: 430px;
+  margin: auto;
+}
+
+.login-box {
+  background: var(--white);
+
+  padding: 40px 35px;
+
+  border-radius: 20px;
+
+  box-shadow:
+    0 15px 45px rgba(0, 0, 0, 0.09);
+
+  border: 1px solid rgba(255,255,255,0.8);
+
+  animation: fadeIn 0.5s ease;
+}
+
+
+/* ========================================
+   ANIMATIONS
+======================================== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+
+/* ========================================
+   HEADING
+======================================== */
+
+.login-box h1 {
+  text-align: center;
+
+  color: var(--primary);
+
+  font-size: 32px;
+
+  font-weight: 800;
+
+  letter-spacing: -1px;
+
+  margin-bottom: 12px;
+}
+
+#formTitle {
+  text-align: center;
+
+  color: var(--muted);
+
+  font-size: 15px;
+
+  margin-bottom: 30px;
+}
+
+
+/* ========================================
+   FORMS
+======================================== */
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+input {
+  width: 100%;
+
+  padding: 15px 16px;
+
+  border: 1px solid var(--border);
+
+  border-radius: 10px;
+
+  font-size: 15px;
+
+  color: var(--text);
+
+  background: #f9fafb;
+
+  outline: none;
+
+  transition:
+    border 0.25s ease,
+    box-shadow 0.25s ease,
+    background 0.25s ease;
+}
+
+input:focus {
+  border-color: var(--secondary);
+
+  background: var(--white);
+
+  box-shadow:
+    0 0 0 4px rgba(37, 211, 102, 0.12);
+}
+
+input::placeholder {
+  color: #9ca3af;
+}
+
+
+/* ========================================
+   BUTTONS
+======================================== */
+
+button {
+  width: 100%;
+
+  padding: 15px;
+
+  border: none;
+
+  border-radius: 10px;
+
+  background: linear-gradient(
+    135deg,
+    var(--primary),
+    var(--secondary)
+  );
+
+  color: white;
+
+  font-size: 16px;
+
+  font-weight: 700;
+
+  cursor: pointer;
+
+  transition:
+    transform 0.2s ease,
+    box-shadow 0.2s ease,
+    opacity 0.2s ease;
+}
+
+button:hover {
+  transform: translateY(-2px);
+
+  box-shadow:
+    0 6px 18px rgba(18, 140, 126, 0.22);
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
+
+/* ========================================
+   MESSAGE DISPLAY
+======================================== */
+
+#message {
+  min-height: 22px;
+
+  text-align: center;
+
+  margin-top: 18px;
+
+  font-size: 14px;
+
+  font-weight: 600;
+
+  line-height: 1.5;
+}
+
+
+/* ========================================
+   SIGNUP / LOGIN SWITCH
+======================================== */
+
+.signup-link {
+  text-align: center;
+
+  margin-top: 25px;
+
+  color: var(--muted);
+
+  font-size: 14px;
+}
+
+.signup-link a {
+  color: var(--primary);
+
+  text-decoration: none;
+
+  font-weight: 700;
+
+  margin-left: 5px;
+
+  transition: color 0.2s ease;
+}
+
+.signup-link a:hover {
+  color: var(--primary-dark);
+
+  text-decoration: underline;
+}
+
+
+/* ========================================
+   ACCESSIBILITY
+======================================== */
+
+button:focus-visible,
+a:focus-visible,
+input:focus-visible {
+  outline: 3px solid rgba(37, 211, 102, 0.4);
+  outline-offset: 3px;
+}
+
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 480px) {
+
+  body {
+    padding: 15px;
+  }
+
+  .container {
+    padding: 0;
+  }
+
+  .login-box {
+    padding: 30px 22px;
+    border-radius: 16px;
+  }
+
+  .login-box h1 {
+    font-size: 27px;
+  }
+
+  #formTitle {
+    font-size: 14px;
+  }
+
+  input {
+    padding: 14px;
+  }
+
+  button {
+    padding: 14px;
+  }
+
+}
+
+
+/* ========================================
+   SMALL SCREENS
+======================================== */
+
+@media (max-width: 350px) {
+
+  .login-box {
+    padding: 25px 16px;
+  }
+
+  .login-box h1 {
+    font-size: 24px;
+  }
+
+  .signup-link {
+    font-size: 12px;
+  }
+
+}
+
+
+/* ========================================
+   REDUCED MOTION
+======================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+
+}
