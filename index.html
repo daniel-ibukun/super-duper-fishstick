@@ -3,16 +3,21 @@
 <html lang="en">
 
 <head>
+
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <meta name="viewport"
+        content="width=device-width, initial-scale=1.0">
 
   <meta name="theme-color" content="#075e54">
 
-  <meta name="description" content="Stay connected with your loved ones through Family Chat.">
+  <meta name="description"
+        content="Family Chat - A private place to connect with your loved ones.">
 
-  <title>Family Chat | Welcome</title>
+  <title>Family Chat - Stay Connected</title>
 
   <link rel="stylesheet" href="style.css">
+
 </head>
 
 <body>
@@ -21,7 +26,9 @@
 
     <section class="auth-card">
 
-      <div class="brand">
+      <!-- BRAND -->
+
+      <header class="brand">
 
         <div class="brand-icon">
           💬
@@ -29,9 +36,9 @@
 
         <h1>Family Chat</h1>
 
-        <p>Stay connected with the people you love.</p>
+        <p>Your family, always connected ❤️</p>
 
-      </div>
+      </header>
 
 
       <!-- LOGIN FORM -->
@@ -41,8 +48,9 @@
         <h2>Welcome Back!</h2>
 
         <p class="form-description">
-          Login to continue chatting with your family.
+          Sign in to continue your family conversations.
         </p>
+
 
         <div class="input-group">
 
@@ -63,24 +71,56 @@
 
           <label for="password">Password</label>
 
-          <input
-            type="password"
-            id="password"
-            placeholder="Enter your password"
-            autocomplete="current-password"
-            required
-          >
+          <div class="password-wrapper">
+
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="password"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+
+          </div>
 
         </div>
 
 
-        <button type="submit" id="loginBtn">
+        <div class="forgot-password">
+
+          <a href="#" id="forgotPassword">
+            Forgot password?
+          </a>
+
+        </div>
+
+
+        <button
+          type="submit"
+          id="loginBtn"
+          class="auth-button"
+        >
           Login
         </button>
 
+
         <p class="switch-auth">
+
           Don't have an account?
-          <a href="#" id="showSignup">Create Account</a>
+
+          <a href="#" id="showSignup">
+            Sign up
+          </a>
+
         </p>
 
       </form>
@@ -88,12 +128,16 @@
 
       <!-- SIGNUP FORM -->
 
-      <form id="signupForm" class="auth-form" hidden>
+      <form
+        id="signupForm"
+        class="auth-form"
+        hidden
+      >
 
-        <h2>Join Your Family</h2>
+        <h2>Create Account</h2>
 
         <p class="form-description">
-          Create an account to start connecting.
+          Join your family and start sharing moments.
         </p>
 
 
@@ -132,42 +176,79 @@
 
           <label for="signupPassword">Password</label>
 
-          <input
-            type="password"
-            id="signupPassword"
-            placeholder="Create a password"
-            minlength="6"
-            autocomplete="new-password"
-            required
-          >
+          <div class="password-wrapper">
+
+            <input
+              type="password"
+              id="signupPassword"
+              placeholder="Create a password"
+              minlength="6"
+              autocomplete="new-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="signupPassword"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+
+          </div>
 
         </div>
 
 
         <div class="input-group">
 
-          <label for="confirmPassword">Confirm Password</label>
+          <label for="confirmPassword">
+            Confirm Password
+          </label>
 
-          <input
-            type="password"
-            id="confirmPassword"
-            placeholder="Confirm your password"
-            minlength="6"
-            autocomplete="new-password"
-            required
-          >
+          <div class="password-wrapper">
+
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Confirm your password"
+              minlength="6"
+              autocomplete="new-password"
+              required
+            >
+
+            <button
+              type="button"
+              class="toggle-password"
+              data-target="confirmPassword"
+              aria-label="Show password"
+            >
+              Show
+            </button>
+
+          </div>
 
         </div>
 
 
-        <button type="submit" id="signupBtn">
+        <button
+          type="submit"
+          id="signupBtn"
+          class="auth-button"
+        >
           Create Account
         </button>
 
 
         <p class="switch-auth">
+
           Already have an account?
-          <a href="#" id="showLogin">Login</a>
+
+          <a href="#" id="showLogin">
+            Login
+          </a>
+
         </p>
 
       </form>
@@ -183,13 +264,58 @@
       ></div>
 
 
-      <footer>
+      <!-- FOOTER -->
+
+      <footer class="auth-footer">
+
         <p>Made with ❤️ for family</p>
+
+        <small>Family Chat &copy; 2026</small>
+
       </footer>
 
     </section>
 
   </main>
+
+
+  <!-- PASSWORD VISIBILITY -->
+
+  <script>
+
+    document.querySelectorAll(
+      ".toggle-password"
+    ).forEach(button => {
+
+      button.addEventListener("click", () => {
+
+        const input = document.getElementById(
+          button.dataset.target
+        );
+
+        if (!input) return;
+
+        const showing =
+          input.type === "text";
+
+        input.type = showing
+          ? "password"
+          : "text";
+
+        button.textContent = showing
+          ? "Show"
+          : "Hide";
+
+        button.setAttribute(
+          "aria-label",
+          showing ? "Show password" : "Hide password"
+        );
+
+      });
+
+    });
+
+  </script>
 
 
   <!-- FIREBASE AUTHENTICATION -->
